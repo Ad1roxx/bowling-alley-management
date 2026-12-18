@@ -1,0 +1,12 @@
+# dependencies
+node_modules/
+
+# secrets
+.env
+
+# Claude Code files
+CLAUDE.md
+.claude/
+
+# OS clutter
+.DS_Store
