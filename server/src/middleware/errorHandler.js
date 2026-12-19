@@ -26,6 +26,14 @@ function errorHandler(err, req, res, next) {
     // A value couldn't be converted, e.g. "abc" used as an ObjectId.
     statusCode = 400;
     message = `Invalid value for ${err.path}`;
+  } else if (err.code === 11000) {
+    // MongoDB duplicate key: a unique index (e.g. lane number) already has this value.
+    statusCode = 409;
+    message = "Duplicate value";
+    details = Object.keys(err.keyValue || {}).map((field) => ({
+      field,
+      message: `${field} "${err.keyValue[field]}" already exists`,
+    }));
   } else if (err.type === "entity.parse.failed") {
     // express.json() couldn't parse the request body.
     statusCode = 400;
