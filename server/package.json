@@ -9,7 +9,11 @@
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
     "check": "node -e \"require('./src/app')\"",
-    "test": "jest --passWithNoTests"
+    "test": "jest --runInBand --passWithNoTests --testPathIgnorePatterns pricing",
+    "test:pricing": "jest pricing"
+  },
+  "jest": {
+    "testEnvironment": "node"
   },
   "dependencies": {
     "cors": "^2.8.6",
