@@ -25,11 +25,14 @@ Built as a take-home assessment for the Software Developer Intern role at Frigga
   3. The lane exists and is not under maintenance.
   4. It doesn't overlap another confirmed booking on the same lane. Back-to-back bookings are allowed.
 - Cancel a booking. Cancelled bookings no longer block their slot.
-- Price is stored on every booking. Pricing rules (base and peak rates) are specified by tests;
-  see [Known limitations](#known-limitations).
+- **Pricing:** each booking stores its price. The rates are ₹400/hour, or ₹600/hour on weekdays
+  from 17:00 and all day Saturday and Sunday. Each 30-minute slot is charged at the rate in force when
+  it starts, so a weekday booking from 16:00 to 18:00 costs ₹400 + ₹600. The pricing is a pure function
+  (`server/src/services/pricing.js`) with its own unit tests.
 
 **Schedule**
-- Pick a date and see that day's bookings grouped by lane, with a cancel button on each confirmed booking.
+- Pick a date and see that day's bookings grouped by lane, with prices and a cancel button on each
+  confirmed booking.
 
 **Errors and validation**
 - Every request body, query and id is validated before it reaches the business logic.
@@ -155,24 +158,36 @@ npm run lint
 
 **Tests** (from `server/`; needs the `MONGO_URI_TEST` database to be reachable):
 ```powershell
-npm test               # Supertest API tests (pricing suite excluded until pricing.js exists)
-npm run test:pricing   # pricing unit tests for src/services/pricing.js
+npm test               # all tests: Supertest API tests + pricing unit tests (59)
+npm run test:pricing   # only the pricing unit tests (no database needed)
 npm run check          # quick check that the server code loads
 ```
 
 ## 7. Screenshots
 
-<!-- TODO (Aditya): take these screenshots, save them in docs/screenshots/, and replace each placeholder line with ![caption](docs/screenshots/<file>.png) -->
+The screenshots use fictional demo data, all on Friday 8 January 2027.
 
-| Screen | File to add |
-|---|---|
-| Lanes page with one lane under maintenance | `docs/screenshots/lanes.png` |
-| New Booking form | `docs/screenshots/new-booking.png` |
-| New Booking showing a 409 overlap error | `docs/screenshots/booking-conflict.png` |
-| Schedule for a day, bookings grouped by lane | `docs/screenshots/schedule.png` |
-| Test run (`npm test`) passing | `docs/screenshots/tests.png` |
+**Lanes:** add a lane, and switch a lane between available and maintenance (lane 3 is under maintenance).
 
-_Screenshots to be added._
+![Lanes page](docs/screenshots/lanes.png)
+
+**New Booking:** only available lanes are offered; durations are 1–3 hours in 30-minute steps.
+
+![New Booking form](docs/screenshots/new-booking.png)
+
+**Overlap rejected (409):** lane 1 is already booked from 17:00 to 19:00. The server's message is
+shown in the error box and also under the Start time field.
+
+![Booking conflict](docs/screenshots/booking-conflict.png)
+
+**Schedule:** the day's bookings grouped by lane, with prices. A cancelled booking is struck
+through, and its slot is free again.
+
+![Schedule](docs/screenshots/schedule.png)
+
+**Tests:** 59 tests across the API (Supertest) and pricing (unit) suites.
+
+![Test run](docs/screenshots/tests.png)
 
 ## 8. AI development experience: how I used Code0
 
@@ -195,13 +210,21 @@ partner, while making the decisions and checking the results myself:
   in the browser, and the server refusing to start without `MONGO_URI` or a reachable database.
 - **Catching what the AI missed.** I noticed `CLIENT_URL` was missing from `.env.example`, which
   showed the CORS origin was hard-coded. I specified the exact fix (an environment variable with a
-  safe fallback) and why the fallback matters.
-
-<!-- TODO (Aditya): docs/ai-log.md only covers Phase 1. Add entries for Phases 2–7 (lanes, bookings, pricing, UI, tests, README), then extend this section from them. -->
+  safe fallback) and why the fallback matters. Later, I noticed the CodeZero panel was still showing
+  the old plan, and had the new plan resubmitted.
+- **Debugging a test run together.** Against MongoDB Atlas, the first run failed until I added my IP
+  to the Network Access list. The next run seemed to hang, so I asked Code0 to check whether the tests
+  were running at all. All of them had passed, but the clean-up step tried `dropDatabase`, which my
+  Atlas user isn't allowed to do, and the open connection kept Jest from exiting.
+- **Reviewing, not just generating.** A consistency review of every endpoint found an oversized body
+  returning 500 instead of 413, and an overlap error missing its `field`. Both were fixed with tests.
+- **Tests first.** The pricing rules were written as 19 Jest tests before any pricing code existed,
+  including the boundary cases at 17:00 and on weekends. The implementation was then written to pass
+  them.
 
 ## 9. Specific tasks where Code0 was used
 
-> From [`docs/ai-log.md`](docs/ai-log.md). The log currently has **2** entries; the brief asks for 3–5.
+> From [`docs/ai-log.md`](docs/ai-log.md), which has the full entries.
 
 1. **Scaffolding the server and client (Phase 1).**
    - **Asked:** an explanation of the structure first, then a plan.
@@ -215,18 +238,27 @@ partner, while making the decisions and checking the results myself:
      the cors package allow every site whenever the variable was unset.
    - **I specified:** `cors({ origin: process.env.CLIENT_URL || "http://localhost:5173" })` with an
      explanatory comment, and I added the key to `.env.example` myself.
-3. _TODO (Aditya): add from a new `docs/ai-log.md` entry._
+3. **Debugging an API test run that "hung" against Atlas (Phase 6).**
+   - **Code0 suggested:** `testDb.js`, which uses a separate test database (it refuses to run against
+     the real one) and clears the collections before every test.
+   - **I verified or changed:** I added `MONGO_URI_TEST` and whitelisted my IP. When the run seemed
+     stuck, I asked Code0 to check whether the tests were running at all.
+   - **Code0 found:** all 38 tests had passed, but `dropDatabase` wasn't allowed for my Atlas user.
+     That skipped the disconnect, so Jest never exited.
+   - **Outcome:** collections are emptied instead, and the disconnect always runs in `finally`.
+4. **Endpoint consistency review (Phase 6).**
+   - **Code0 found:** a body over the size limit returned **500** instead of **413**, and the overlap
+     409's details had no `field` or `message`.
+   - **Outcome:** both fixed, each with a regression test; 39 tests passed.
+5. **Pricing, tests first (Phase 4).**
+   - **Code0 wrote:** 19 tests as the specification, with the 17:00 and weekend boundaries and invalid
+     input. Then, at my request, `calculatePrice`, which prices each 30-minute slot at the rate in
+     force when it starts.
+   - **Outcome:** all 19 tests passed; the price is now stored on every booking and shown in the UI;
+     `npm test` runs 59 tests.
 
 ## Known limitations
 
-- **Pricing isn't wired in yet.** Every booking is saved with `price: 0`. `calculatePrice(start, end)`
-  in `server/src/services/pricing.js` is specified by `server/tests/pricing.test.js`:
-  - base rate 400/hour
-  - peak rate 600/hour, Mon–Fri from 17:00 and all day Sat–Sun
-  - each 30-minute slot priced at its own rate
-
-  It is still to be implemented. Once its tests pass, the pricing suite is added back to `npm test`
-  and booking creation stores the calculated price.
 - **Double-booking race:** the overlap check and the insert are two separate database operations, so
   two requests at exactly the same moment could both succeed. Fixing this needs a transaction or a
   locking pattern.
