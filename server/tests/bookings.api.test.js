@@ -41,7 +41,7 @@ function expectErrorShape(res, status) {
 }
 
 describe("creating bookings", () => {
-  test("creates a confirmed booking with price 0 and a normalised phone", async () => {
+  test("creates a confirmed, priced booking with a normalised phone", async () => {
     const lane = await createLane();
 
     const res = await book(bookingBody(lane));
@@ -53,10 +53,19 @@ describe("creating bookings", () => {
       phone: "+919876543210",
       players: 4,
       status: "confirmed",
-      price: 0,
+      price: 600, // Tue 18:00-19:00 is one peak hour
       start: at(5, 18),
       end: at(5, 19),
     });
+  });
+
+  test("prices a booking that crosses 17:00 slot by slot", async () => {
+    const lane = await createLane();
+
+    const res = await book(bookingBody(lane, { start: at(5, 16), end: at(5, 18) }));
+
+    expect(res.status).toBe(201);
+    expect(res.body.price).toBe(400 + 600);
   });
 
   test("rejects an overlapping booking on the same lane with 409", async () => {

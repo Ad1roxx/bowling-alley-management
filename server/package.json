@@ -9,7 +9,7 @@
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
     "check": "node -e \"require('./src/app')\"",
-    "test": "jest --runInBand --passWithNoTests --testPathIgnorePatterns pricing",
+    "test": "jest --runInBand --passWithNoTests",
     "test:pricing": "jest pricing"
   },
   "jest": {

@@ -1,6 +1,7 @@
 const Booking = require("../models/Booking");
 const Lane = require("../models/Lane");
 const AppError = require("../utils/AppError");
+const { calculatePrice } = require("./pricing");
 
 const OPENING_HOUR = 10;
 const CLOSING_HOUR = 23;
@@ -84,7 +85,7 @@ async function createBooking({ lane: laneId, customerName, phone, players, start
     players,
     start: startDate,
     end: endDate,
-    price: 0,
+    price: calculatePrice(startDate, endDate),
   });
 }
 
