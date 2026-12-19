@@ -37,14 +37,14 @@ Each entry is written from what actually happened.
     - malformed JSON returned 400
     - the client page loaded with no CORS error
     - the server refused to start without `MONGO_URI` or without a reachable Mongo
-- **Outcome:** Phase 1 works and is committed as five commits (`0721420` to `d8da780`). Automated checks: the app loads, `npm test` exits 0, and the client build succeeds.
+- **Outcome:** Phase 1 works and is committed as five commits, from "chore(server): scaffold package, env example, dependencies" onwards. Automated checks: the app loads, `npm test` exits 0, and the client build succeeds.
 
 ### 2026-12-19 — Phase 1 follow-up: CORS origin from configuration
 *Drafted by Code0 from the session, at my request.*
 - **Task:** Make the allowed CORS origin configurable instead of hard-coded.
 - **What was asked / what Code0 suggested:** I noticed `CLIENT_URL` was missing from `.env.example` and asked whether the CORS origin had been left on a default. Code0 checked `app.js`. The origin was hard-coded to `http://localhost:5173`, not an open `cors()`. It pointed out that `process.env.CLIENT_URL` on its own would be risky: if the variable were unset, `origin` would be `undefined` and the cors package would allow every site.
 - **What I independently verified or changed:** I specified the exact line, `cors({ origin: process.env.CLIENT_URL || "http://localhost:5173" })`, and asked for a comment explaining the fallback. I added `CLIENT_URL=http://localhost:5173` to `.env.example` myself.
-- **Outcome:** The origin comes from `.env` with a safe fallback. Included in commit `4c7fbae`.
+- **Outcome:** The origin comes from `.env` with a safe fallback. Included in the commit "feat(server): express app with health route and central error handler".
 
 ### 2026-12-19 — Phases 2–5: planning the booking rules and building the UI
 *Drafted by Code0 from the session, at my request.*
@@ -60,7 +60,7 @@ Each entry is written from what actually happened.
   - The first revised plan was filed under the old work item, whose title still described scoring and games. I noticed the panel showed the old plan, and it was resubmitted as a new work item.
   - I chose "tests only" for pricing at that point, so I could write `pricing.js` myself.
   - _(Aditya: add what you checked in the browser.)_
-- **Outcome:** Commits `d40e124` (bookings) and `08d54ff` to `4f35c65` (client pages). The client lint is clean and the build succeeds.
+- **Outcome:** Commits "feat(bookings): phone, price, duration and opening-hours rules, cancel endpoint", and "feat(client): api wrapper, routing and layout" through "feat(client): schedule page with cancel". The client lint is clean and the build succeeds.
 
 ### 2026-12-19 — Phase 6: API tests against Atlas, and a test run that "hung"
 *Drafted by Code0 from the session, at my request.*
@@ -71,7 +71,7 @@ Each entry is written from what actually happened.
   - The first run failed with `MongooseServerSelectionError`, so I added my IP to the Atlas Network Access list.
   - On the next run the terminal sat there with no output, so I asked Code0 to "check if the tests are even running". It found that all 38 tests had passed. The clean-up step called `dropDatabase`, which my Atlas user isn't allowed to do. That error skipped the disconnect, so the open connection kept Jest from exiting.
   - The fix was to empty the collections instead, and to always disconnect in a `finally` block.
-- **Outcome:** 38 passed and Jest exits normally (commit `7f7d058`).
+- **Outcome:** 38 passed and Jest exits normally (commit "test(api): supertest workflows for lanes and bookings").
 
 ### 2026-12-19 — Endpoint consistency review
 *Drafted by Code0 from the session, at my request.*
@@ -82,7 +82,7 @@ Each entry is written from what actually happened.
 
   It fixed both and added a test for each.
 - **What I independently verified or changed:** _(Aditya: add what you checked yourself.)_
-- **Outcome:** 39 tests passed (commit `69547e5`).
+- **Outcome:** 39 tests passed (commit "fix(api): consistent error details and 4xx body-parser errors").
 
 ### 2026-12-19 — Pricing: tests first, then `calculatePrice`
 *Drafted by Code0 from the session, at my request.*
@@ -92,7 +92,7 @@ Each entry is written from what actually happened.
   - At first I planned to write `pricing.js` myself. Later I asked Code0 to write it. It loops over the booking in 30-minute steps and charges each slot at the rate in force when that slot starts.
   - It then wired `calculatePrice` into `createBooking`, added the pricing tests back into `npm test`, added an API test (16:00–18:00 on a weekday costs 400 + 600), and showed prices in the UI.
 - **What I independently verified or changed:** _(Aditya: add what you checked, e.g. working out a price by hand.)_
-- **Outcome:** All 19 pricing tests passed on the first run, and `npm test` now runs 59 tests (commits `7d885d3`, `be66ead`, `4e9be7d`).
+- **Outcome:** All 19 pricing tests passed on the first run, and `npm test` now runs 59 tests (commits "feat(pricing): …", "feat(bookings): store calculated price …" and "feat(client): show booking prices").
 
 ### 2026-12-19 — README and screenshots
 *Drafted by Code0 from the session, at my request.*
