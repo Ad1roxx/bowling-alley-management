@@ -1,41 +1,36 @@
-import { useEffect, useState } from "react";
-import { API_URL } from "./api";
-import "./App.css";
+import { NavLink, Route, Routes } from "react-router-dom";
+
+function NotFoundPage() {
+  return (
+    <section>
+      <h1>Page not found</h1>
+      <p>Use the menu above to pick a page.</p>
+    </section>
+  );
+}
 
 function App() {
-  const [health, setHealth] = useState(null);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    fetch(`${API_URL}/health`)
-      .then((res) => {
-        if (!res.ok) throw new Error(`API responded with ${res.status}`);
-        return res.json();
-      })
-      .then(setHealth)
-      .catch((err) => setError(err.message));
-  }, []);
-
   return (
-    <main className="container">
-      <h1>Bowling Alley Manager</h1>
-      <h2>API health</h2>
-      {error && <p className="bad">Could not reach the API: {error}</p>}
-      {!error && !health && <p>Checking…</p>}
-      {health && (
-        <ul>
-          <li>
-            Server: <strong className="good">{health.status}</strong>
-          </li>
-          <li>
-            Database:{" "}
-            <strong className={health.db === "connected" ? "good" : "bad"}>
-              {health.db}
-            </strong>
-          </li>
-        </ul>
-      )}
-    </main>
+    <>
+      <header className="site-header">
+        <div className="container header-inner">
+          <span className="brand">Bowling Alley Manager</span>
+          <nav>
+            <NavLink to="/" end>
+              Lanes
+            </NavLink>
+            <NavLink to="/bookings/new">New Booking</NavLink>
+            <NavLink to="/schedule">Schedule</NavLink>
+          </nav>
+        </div>
+      </header>
+
+      <main className="container">
+        <Routes>
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </main>
+    </>
   );
 }
 
