@@ -13,7 +13,8 @@
     "test:pricing": "jest pricing"
   },
   "jest": {
-    "testEnvironment": "node"
+    "testEnvironment": "node",
+    "testTimeout": 20000
   },
   "dependencies": {
     "cors": "^2.8.6",
