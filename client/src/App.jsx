@@ -1,5 +1,6 @@
 import { NavLink, Route, Routes } from "react-router-dom";
 import LanesPage from "./pages/LanesPage";
+import NewBookingPage from "./pages/NewBookingPage";
 
 function NotFoundPage() {
   return (
@@ -29,6 +30,7 @@ function App() {
       <main className="container">
         <Routes>
           <Route path="/" element={<LanesPage />} />
+          <Route path="/bookings/new" element={<NewBookingPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

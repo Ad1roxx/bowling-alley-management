@@ -106,6 +106,12 @@ select {
   background: #fff;
 }
 
+.field-error {
+  color: var(--danger);
+  font-weight: 400;
+  font-size: 0.85rem;
+}
+
 input:focus,
 select:focus {
   outline: 2px solid var(--primary);
