@@ -2,6 +2,8 @@ const express = require("express");
 const cors = require("cors");
 
 const healthRoutes = require("./routes/health.routes");
+const laneRoutes = require("./routes/lane.routes");
+const bookingRoutes = require("./routes/booking.routes");
 const notFound = require("./middleware/notFound");
 const errorHandler = require("./middleware/errorHandler");
 
@@ -16,6 +18,8 @@ app.use(express.json());
 
 // 3. Routes.
 app.use("/api/health", healthRoutes);
+app.use("/api/lanes", laneRoutes);
+app.use("/api/bookings", bookingRoutes);
 
 // 4. Nothing matched: turn it into a 404 error.
 app.use(notFound);
