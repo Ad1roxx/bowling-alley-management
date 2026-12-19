@@ -29,6 +29,10 @@ function errorHandler(err, req, res, next) {
   } else if (err.type === "entity.parse.failed") {
     statusCode = 400;
     message = "Malformed JSON in request body";
+  } else if (err.expose && err.status >= 400 && err.status < 500) {
+    // Other client errors raised by Express's body parser, e.g. 413 body too large.
+    statusCode = err.status;
+    message = err.message;
   }
 
   // Log unexpected errors for us; the client only gets the generic message.

@@ -66,7 +66,12 @@ describe("creating bookings", () => {
     const res = await book(bookingBody(lane, { start: at(5, 18, 30), end: at(5, 19, 30) }));
 
     expectErrorShape(res, 409);
-    expect(res.body.error.details[0]).toMatchObject({ start: at(5, 18), end: at(5, 19) });
+    expect(res.body.error.details[0]).toMatchObject({
+      field: "start",
+      message: "Overlaps a booking from 18:00 to 19:00",
+      start: at(5, 18),
+      end: at(5, 19),
+    });
   });
 
   test("rejects a booking that wraps around an existing one with 409", async () => {

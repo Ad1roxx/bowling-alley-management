@@ -42,6 +42,13 @@ describe("POST /api/lanes", () => {
     expectErrorShape(res, 400);
   });
 
+  test("rejects a body over the size limit with 413, not 500", async () => {
+    const res = await request(app)
+      .post("/api/lanes")
+      .send({ number: 1, name: "x".repeat(200 * 1024) });
+    expectErrorShape(res, 413);
+  });
+
   test("rejects malformed JSON with 400", async () => {
     const res = await request(app)
       .post("/api/lanes")

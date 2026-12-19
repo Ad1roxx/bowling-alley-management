@@ -9,6 +9,11 @@ const MIN_DURATION_MINUTES = 60;
 const MAX_DURATION_MINUTES = 180;
 const MINUTE_MS = 60 * 1000;
 
+// "HH:MM" in server local time, matching how opening hours are checked.
+function formatClock(date) {
+  return `${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
+}
+
 function checkDuration(start, end) {
   if (end <= start) {
     throw new AppError(400, "Invalid booking time", [
@@ -61,7 +66,13 @@ async function createBooking({ lane: laneId, customerName, phone, players, start
   });
   if (clash) {
     throw new AppError(409, `Lane ${lane.number} is already booked for that time`, [
-      { bookingId: clash._id, start: clash.start, end: clash.end },
+      {
+        field: "start",
+        message: `Overlaps a booking from ${formatClock(clash.start)} to ${formatClock(clash.end)}`,
+        bookingId: clash._id,
+        start: clash.start,
+        end: clash.end,
+      },
     ]);
   }
 
