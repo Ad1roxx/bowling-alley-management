@@ -1,4 +1,3 @@
-// Load variables from server/.env into process.env before anything reads them.
 require("dotenv").config();
 
 const app = require("./app");
@@ -8,7 +7,7 @@ const PORT = process.env.PORT || 4000;
 
 async function start() {
   try {
-    // Connect FIRST, so we never accept requests we can't serve.
+    // Connect before listening, so we never accept requests we can't serve.
     await connectDB(process.env.MONGO_URI);
     app.listen(PORT, () => {
       console.log(`Server listening on http://localhost:${PORT}`);

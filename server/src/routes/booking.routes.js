@@ -3,21 +3,15 @@ const {
   createBookingRules,
   listBookingsRules,
   bookingIdRules,
-  updateBookingRules,
 } = require("../middleware/validators/booking.validators");
 const validate = require("../middleware/validate");
-const {
-  createBooking,
-  listBookings,
-  getBooking,
-  updateBooking,
-} = require("../controllers/booking.controller");
+const bookings = require("../controllers/booking.controller");
 
 const router = express.Router();
 
-router.get("/", listBookingsRules, validate, listBookings);
-router.get("/:id", bookingIdRules, validate, getBooking);
-router.post("/", createBookingRules, validate, createBooking);
-router.patch("/:id", updateBookingRules, validate, updateBooking);
+router.get("/", listBookingsRules, validate, bookings.listBookings);
+router.get("/:id", bookingIdRules, validate, bookings.getBooking);
+router.post("/", createBookingRules, validate, bookings.createBooking);
+router.patch("/:id/cancel", bookingIdRules, validate, bookings.cancelBooking);
 
 module.exports = router;

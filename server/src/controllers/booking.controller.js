@@ -1,32 +1,29 @@
-const bookingService = require("../services/booking.service");
+const bookingService = require("../services/bookingService");
 
 async function createBooking(req, res) {
-  const { laneId, customerName, players, startTime, endTime } = req.body;
+  const { lane, customerName, phone, players, start, end } = req.body;
   const booking = await bookingService.createBooking({
-    laneId,
+    lane,
     customerName,
+    phone,
     players,
-    startTime,
-    endTime,
+    start,
+    end,
   });
   res.status(201).json(booking);
 }
 
 async function listBookings(req, res) {
-  const { laneId, date } = req.query;
-  const bookings = await bookingService.listBookings({ laneId, date });
-  res.json(bookings);
+  const { date, lane } = req.query;
+  res.json(await bookingService.listBookings({ date, lane }));
 }
 
 async function getBooking(req, res) {
-  const booking = await bookingService.getBookingById(req.params.id);
-  res.json(booking);
+  res.json(await bookingService.getBookingById(req.params.id));
 }
 
-async function updateBooking(req, res) {
-  // Validation guarantees req.body.status === "cancelled".
-  const booking = await bookingService.cancelBooking(req.params.id);
-  res.json(booking);
+async function cancelBooking(req, res) {
+  res.json(await bookingService.cancelBooking(req.params.id));
 }
 
-module.exports = { createBooking, listBookings, getBooking, updateBooking };
+module.exports = { createBooking, listBookings, getBooking, cancelBooking };

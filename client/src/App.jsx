@@ -3,10 +3,9 @@ import { API_URL } from "./api";
 import "./App.css";
 
 function App() {
-  const [health, setHealth] = useState(null); // e.g. { status: "ok", db: "connected" }
+  const [health, setHealth] = useState(null);
   const [error, setError] = useState(null);
 
-  // Runs once after the first render: ask the API whether it (and the DB) is up.
   useEffect(() => {
     fetch(`${API_URL}/health`)
       .then((res) => {

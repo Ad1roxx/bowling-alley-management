@@ -1,8 +1,9 @@
 const mongoose = require("mongoose");
 
+const BOOKING_STATUSES = ["confirmed", "cancelled"];
+
 const bookingSchema = new mongoose.Schema(
   {
-    // A reference: stores only the Lane's _id. .populate("lane") can swap in the full lane later.
     lane: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Lane",
@@ -14,38 +15,47 @@ const bookingSchema = new mongoose.Schema(
       trim: true,
       maxlength: [100, "Customer name must be at most 100 characters"],
     },
+    phone: {
+      type: String,
+      required: [true, "Phone is required"],
+      trim: true,
+    },
     players: {
       type: Number,
       required: [true, "Number of players is required"],
       min: [1, "At least 1 player"],
       max: [6, "At most 6 players"],
     },
-    startTime: {
+    start: {
       type: Date,
-      required: [true, "Start time is required"],
+      required: [true, "Start is required"],
     },
-    endTime: {
+    end: {
       type: Date,
-      required: [true, "End time is required"],
-      // Last line of defence; the request validator gives the friendlier message first.
-      // `this` is the document being saved (works for create/save, not for update queries).
+      required: [true, "End is required"],
       validate: {
+        // `this` is the document being saved, so this works for create/save only.
         validator(value) {
-          return !this.startTime || value > this.startTime;
+          return !this.start || value > this.start;
         },
-        message: "End time must be after start time",
+        message: "End must be after start",
       },
     },
     status: {
       type: String,
-      enum: ["booked", "cancelled"],
-      default: "booked",
+      enum: BOOKING_STATUSES,
+      default: "confirmed",
+    },
+    price: {
+      type: Number,
+      default: 0,
+      min: [0, "Price cannot be negative"],
     },
   },
   { timestamps: true }
 );
 
-// The overlap check filters by lane and compares startTime, so index those together.
-bookingSchema.index({ lane: 1, startTime: 1 });
+bookingSchema.index({ lane: 1, start: 1 });
 
 module.exports = mongoose.model("Booking", bookingSchema);
+module.exports.BOOKING_STATUSES = BOOKING_STATUSES;
