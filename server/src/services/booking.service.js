@@ -10,8 +10,8 @@ async function createBooking({ laneId, customerName, players, startTime, endTime
   if (!lane) {
     throw new AppError(404, "Lane not found");
   }
-  if (!lane.isActive) {
-    throw new AppError(409, `Lane ${lane.number} is not in service`);
+  if (lane.status === "maintenance") {
+    throw new AppError(409, `Lane ${lane.number} is under maintenance`);
   }
 
   // Two time ranges overlap exactly when each starts before the other ends:
