@@ -1,21 +1,27 @@
 const laneService = require("../services/lane.service");
 
-// Controllers only translate HTTP <-> service calls. Errors thrown by the service
-// (or rejected promises) go straight to the error handler: Express 5 forwards them.
-
 async function listLanes(req, res) {
-  const lanes = await laneService.listLanes();
-  res.json(lanes);
+  res.json(await laneService.listLanes());
 }
 
 async function getLane(req, res) {
-  const lane = await laneService.getLaneById(req.params.id);
-  res.json(lane);
+  res.json(await laneService.getLaneById(req.params.id));
 }
 
 async function createLane(req, res) {
-  const lane = await laneService.createLane({ number: req.body.number });
+  const { number, name, status } = req.body;
+  const lane = await laneService.createLane({ number, name, status });
   res.status(201).json(lane);
 }
 
-module.exports = { listLanes, getLane, createLane };
+async function updateLane(req, res) {
+  const { name, status } = req.body;
+  res.json(await laneService.updateLane(req.params.id, { name, status }));
+}
+
+async function deleteLane(req, res) {
+  await laneService.deleteLane(req.params.id);
+  res.status(204).end();
+}
+
+module.exports = { listLanes, getLane, createLane, updateLane, deleteLane };

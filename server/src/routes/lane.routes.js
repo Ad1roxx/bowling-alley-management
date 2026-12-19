@@ -1,13 +1,18 @@
 const express = require("express");
-const { createLaneRules, laneIdRules } = require("../middleware/validators/lane.validators");
+const {
+  createLaneRules,
+  updateLaneRules,
+  laneIdRules,
+} = require("../middleware/validators/lane.validators");
 const validate = require("../middleware/validate");
-const { listLanes, getLane, createLane } = require("../controllers/lane.controller");
+const lanes = require("../controllers/lane.controller");
 
 const router = express.Router();
 
-// Pattern: [validation rules] -> validate (stops with 400 if any failed) -> controller
-router.get("/", listLanes);
-router.get("/:id", laneIdRules, validate, getLane);
-router.post("/", createLaneRules, validate, createLane);
+router.get("/", lanes.listLanes);
+router.get("/:id", laneIdRules, validate, lanes.getLane);
+router.post("/", createLaneRules, validate, lanes.createLane);
+router.patch("/:id", updateLaneRules, validate, lanes.updateLane);
+router.delete("/:id", laneIdRules, validate, lanes.deleteLane);
 
 module.exports = router;
