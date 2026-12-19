@@ -113,6 +113,7 @@ function SchedulePage() {
                   <th>Customer</th>
                   <th>Phone</th>
                   <th>Players</th>
+                  <th>Price</th>
                   <th>Status</th>
                   <th></th>
                 </tr>
@@ -126,6 +127,7 @@ function SchedulePage() {
                     <td>{booking.customerName}</td>
                     <td>{booking.phone}</td>
                     <td>{booking.players}</td>
+                    <td>₹{booking.price}</td>
                     <td>
                       <span className={`badge badge-${booking.status}`}>{booking.status}</span>
                     </td>

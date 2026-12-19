@@ -185,7 +185,8 @@ function NewBookingPage() {
           </div>
 
           <p className="muted" style={{ margin: 0 }}>
-            Open 10:00–23:00. Bookings last 1 to 3 hours in 30-minute steps.
+            Open 10:00–23:00. Bookings last 1 to 3 hours in 30-minute steps. ₹400/hour, ₹600/hour
+            on weekdays from 17:00 and all weekend.
           </p>
 
           <ErrorMessage error={error} />
@@ -193,7 +194,7 @@ function NewBookingPage() {
           {created && (
             <div className="alert alert-success">
               Booked lane {lanes.find((l) => l._id === created.lane)?.number ?? ""} from{" "}
-              {formatTime(created.start)} to {formatTime(created.end)}.{" "}
+              {formatTime(created.start)} to {formatTime(created.end)} for ₹{created.price}.{" "}
               <Link to={`/schedule?date=${form.date}`}>View the schedule for that day</Link>
             </div>
           )}
