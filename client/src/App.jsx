@@ -1,4 +1,5 @@
 import { NavLink, Route, Routes } from "react-router-dom";
+import PinLogo from "./components/PinLogo";
 import LanesPage from "./pages/LanesPage";
 import NewBookingPage from "./pages/NewBookingPage";
 import SchedulePage from "./pages/SchedulePage";
@@ -17,7 +18,10 @@ function App() {
     <>
       <header className="site-header">
         <div className="container header-inner">
-          <span className="brand">Bowling Alley Manager</span>
+          <span className="brand">
+            <PinLogo className="brand-logo" />
+            Bowling Alley Manager
+          </span>
           <nav>
             <NavLink to="/" end>
               Lanes

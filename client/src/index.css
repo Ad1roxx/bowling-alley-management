@@ -1,18 +1,32 @@
+/* Retro bowling-alley theme: navy, cherry red, cream and lane-wood tones. */
 :root {
-  --text: #1f2937;
-  --muted: #6b7280;
-  --border: #e5e7eb;
-  --surface: #f9fafb;
-  --primary: #1d4ed8;
-  --primary-dark: #1e40af;
-  --danger: #b91c1c;
-  --danger-bg: #fef2f2;
-  --success: #15803d;
-  --success-bg: #f0fdf4;
-  --warning: #b45309;
-  --warning-bg: #fffbeb;
-  --accent: #d62828;
-  --surface-strong: #eef2ff;
+  --navy: #1d2b4f;
+  --navy-dark: #121c36;
+  --cherry: #c8102e;
+  --cherry-dark: #9c0b23;
+  --mustard: #f2b134;
+  --cream: #fbf3e4;
+  --paper: #fffaf1;
+  --wood-light: #e8c08a;
+  --wood-dark: #cf9a5a;
+
+  --text: #23263a;
+  --muted: #6e6778;
+  --border: #e7d8bf;
+  --surface: var(--paper);
+  --surface-strong: #f6e7cc;
+  --primary: var(--cherry);
+  --primary-dark: var(--cherry-dark);
+  --accent: var(--cherry);
+
+  --danger: #b3261e;
+  --danger-bg: #fdecea;
+  --success: #2e7d4f;
+  --success-bg: #e4f2e8;
+  --warning: #8a5a00;
+  --warning-bg: #fdf0cf;
+
+  --heading-font: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
 }
 
 * {
@@ -23,13 +37,23 @@ body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color: var(--text);
-  background: #fff;
+  background: var(--cream);
   line-height: 1.5;
 }
 
+h1,
+h2 {
+  font-family: var(--heading-font);
+  color: var(--navy);
+}
+
 h1 {
-  font-size: 1.6rem;
-  margin: 1.5rem 0 1rem;
+  font-size: 1.9rem;
+  margin: 1.75rem 0 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  /* A slightly offset red shadow gives the old bowling-sign look. */
+  text-shadow: 2px 2px 0 rgba(200, 16, 46, 0.25);
 }
 
 h2 {
@@ -37,16 +61,32 @@ h2 {
   margin: 1.5rem 0 0.75rem;
 }
 
+a {
+  color: var(--cherry);
+}
+
 .container {
-  max-width: 960px;
+  max-width: 1160px;
   margin: 0 auto;
   padding: 0 1rem 3rem;
 }
 
 /* Header and navigation */
 .site-header {
-  background: var(--primary);
-  color: #fff;
+  background: var(--navy);
+  color: var(--cream);
+  border-bottom: 4px solid var(--cherry);
+}
+
+/* The polished-wood lane under the header: boards in two tones, with a navy gutter line. */
+.site-header::after {
+  content: "";
+  display: block;
+  height: 14px;
+  background:
+    repeating-linear-gradient(90deg, var(--wood-light) 0 22px, var(--wood-dark) 22px 24px),
+    var(--wood-light);
+  border-bottom: 3px solid var(--navy-dark);
 }
 
 .header-inner {
@@ -55,29 +95,47 @@ h2 {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.5rem;
-  padding-top: 0.75rem;
-  padding-bottom: 0.75rem;
+  padding-top: 0.8rem;
+  padding-bottom: 0.8rem;
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--heading-font);
   font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.brand-logo {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
 }
 
 .site-header nav {
   display: flex;
-  gap: 0.25rem;
+  gap: 0.35rem;
 }
 
 .site-header nav a {
-  color: #fff;
+  color: var(--cream);
   text-decoration: none;
-  padding: 0.35rem 0.75rem;
-  border-radius: 6px;
+  font-weight: 600;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
 }
 
-.site-header nav a:hover,
+.site-header nav a:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
 .site-header nav a.active {
-  background: rgba(255, 255, 255, 0.18);
+  background: var(--mustard);
+  color: var(--navy-dark);
 }
 
 /* Forms */
@@ -94,17 +152,25 @@ form.card {
 
 label {
   display: grid;
+  align-content: start; /* an error under one field must not stretch its neighbours */
   gap: 0.25rem;
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 input,
 select {
   font: inherit;
-  padding: 0.45rem 0.6rem;
-  border: 1px solid var(--border);
-  border-radius: 6px;
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 400;
+  color: var(--text);
+  padding: 0.5rem 0.65rem;
+  border: 2px solid var(--border);
+  border-radius: 10px;
   background: #fff;
 }
 
@@ -112,52 +178,85 @@ select {
   color: var(--danger);
   font-weight: 400;
   font-size: 0.85rem;
+  text-transform: none;
+  letter-spacing: normal;
 }
 
 input:focus,
 select:focus {
-  outline: 2px solid var(--primary);
-  outline-offset: 1px;
+  outline: none;
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(29, 43, 79, 0.18);
 }
 
-/* Buttons */
-button {
+/* Buttons: chunky, rounded, with a solid "pressed" shadow */
+button,
+.button-link {
   font: inherit;
+  font-weight: 700;
   cursor: pointer;
-  border: 1px solid var(--primary);
-  background: var(--primary);
+  border: 2px solid var(--cherry-dark);
+  background: var(--cherry);
   color: #fff;
-  padding: 0.45rem 0.9rem;
-  border-radius: 6px;
+  padding: 0.45rem 1.1rem;
+  border-radius: 999px;
+  box-shadow: 0 3px 0 var(--cherry-dark);
+  text-decoration: none;
+  display: inline-block;
 }
 
-button:hover {
-  background: var(--primary-dark);
+button:hover,
+.button-link:hover {
+  background: var(--cherry-dark);
+}
+
+button:active,
+.button-link:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--cherry-dark);
 }
 
 button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+  transform: none;
 }
 
 button.secondary {
-  background: #fff;
-  color: var(--primary);
+  background: var(--paper);
+  color: var(--navy);
+  border-color: var(--navy);
+  box-shadow: 0 3px 0 var(--navy);
+}
+
+button.secondary:hover {
+  background: var(--surface-strong);
 }
 
 button.danger {
-  background: #fff;
+  background: var(--paper);
   color: var(--danger);
   border-color: var(--danger);
+  box-shadow: 0 3px 0 var(--danger);
+}
+
+button.danger:hover {
+  background: var(--danger-bg);
+}
+
+button.small {
+  padding: 0.2rem 0.75rem;
+  font-size: 0.85rem;
 }
 
 /* Cards, tables and lists */
 .card {
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 1rem;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 1.1rem;
   background: var(--surface);
   margin-bottom: 1rem;
+  box-shadow: 0 2px 0 var(--border);
 }
 
 table {
@@ -168,26 +267,44 @@ table {
 th,
 td {
   text-align: left;
-  padding: 0.5rem;
+  padding: 0.55rem 0.5rem;
   border-bottom: 1px solid var(--border);
 }
 
 th {
-  font-size: 0.85rem;
-  color: var(--muted);
+  font-size: 0.75rem;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 2px solid var(--navy);
+}
+
+tbody tr:nth-child(even) td {
+  background: rgba(232, 192, 138, 0.12);
 }
 
 .muted {
   color: var(--muted);
 }
 
+.nowrap {
+  white-space: nowrap;
+}
+
+/* Wide tables scroll inside their card instead of spilling out of it. */
+.table-scroll {
+  overflow-x: auto;
+}
+
 /* Status badges */
 .badge {
   display: inline-block;
-  font-size: 0.8rem;
-  padding: 0.1rem 0.5rem;
+  font-size: 0.75rem;
+  padding: 0.12rem 0.6rem;
   border-radius: 999px;
-  font-weight: 600;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .badge-available,
@@ -202,13 +319,13 @@ th {
 }
 
 .badge-cancelled {
-  background: #f3f4f6;
+  background: #eeeae3;
   color: var(--muted);
 }
 
 /* Messages */
 .alert {
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 0.75rem 1rem;
   margin: 0.75rem 0;
 }
@@ -221,21 +338,22 @@ th {
 .alert-error {
   background: var(--danger-bg);
   color: var(--danger);
-  border: 1px solid #fecaca;
+  border: 2px solid #f5c2bd;
 }
 
 .alert-success {
   background: var(--success-bg);
   color: var(--success);
-  border: 1px solid #bbf7d0;
+  border: 2px solid #b8dcc4;
 }
 
 .empty {
-  padding: 1.5rem;
+  padding: 1.75rem;
   text-align: center;
   color: var(--muted);
-  border: 1px dashed var(--border);
-  border-radius: 8px;
+  border: 2px dashed var(--wood-dark);
+  border-radius: 14px;
+  background: var(--paper);
 }
 
 .toolbar {
@@ -258,7 +376,7 @@ th {
 /* Schedule: calendar on the left, the selected day on the right */
 .schedule-layout {
   display: grid;
-  grid-template-columns: 300px 1fr;
+  grid-template-columns: 290px minmax(0, 1fr);
   gap: 1.25rem;
   align-items: start;
 }
@@ -287,15 +405,26 @@ th {
 }
 
 .calendar-title {
+  font-family: var(--heading-font);
   font-weight: 700;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .calendar-nav {
-  width: 2rem;
-  height: 2rem;
+  width: 2.1rem;
+  height: 2.1rem;
   padding: 0;
-  font-size: 1.25rem;
+  font-size: 1.3rem;
   line-height: 1;
+  background: var(--navy);
+  border-color: var(--navy-dark);
+  box-shadow: 0 3px 0 var(--navy-dark);
+}
+
+.calendar-nav:hover {
+  background: var(--navy-dark);
 }
 
 .calendar-grid {
@@ -306,41 +435,50 @@ th {
 }
 
 .calendar-weekday {
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 700;
   color: var(--muted);
+  text-transform: uppercase;
   padding: 0.25rem 0;
 }
 
 .calendar-day {
   position: relative;
   aspect-ratio: 1;
-  padding: 0;
+  padding: 0 0 8px; /* room under the number for the booking dot */
+  font-weight: 500;
   background: transparent;
   color: var(--text);
-  border: 1px solid transparent;
-  border-radius: 8px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  box-shadow: none;
 }
 
 .calendar-day:hover {
   background: var(--surface-strong);
 }
 
+.calendar-day:active {
+  transform: none;
+  box-shadow: none;
+}
+
 .calendar-day.outside {
   color: var(--muted);
-  opacity: 0.5;
+  opacity: 0.45;
 }
 
 .calendar-day.today {
-  border-color: var(--accent);
+  border-color: var(--mustard);
   font-weight: 700;
 }
 
 .calendar-day.selected,
 .calendar-day.selected:hover {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: #fff;
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--cream);
+  font-weight: 700;
 }
 
 .calendar-dot {
@@ -348,18 +486,18 @@ th {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--cherry);
 }
 
 .calendar-day .calendar-dot {
   position: absolute;
   left: 50%;
-  bottom: 4px;
+  bottom: 5px;
   transform: translateX(-50%);
 }
 
 .calendar-day.selected .calendar-dot {
-  background: #fff;
+  background: var(--mustard);
 }
 
 .calendar-footer {
@@ -375,22 +513,4 @@ th {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-}
-
-button.small {
-  padding: 0.25rem 0.7rem;
-  font-size: 0.85rem;
-}
-
-.button-link {
-  display: inline-block;
-  padding: 0.45rem 0.9rem;
-  border-radius: 6px;
-  background: var(--primary);
-  color: #fff;
-  text-decoration: none;
-}
-
-.button-link:hover {
-  background: var(--primary-dark);
 }

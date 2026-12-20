@@ -158,7 +158,7 @@ function SchedulePage() {
                   {lane.name ? ` – ${lane.name}` : ""}{" "}
                   {lane.status === "maintenance" && <span className="badge badge-maintenance">maintenance</span>}
                 </h2>
-                <table>
+                <div className="table-scroll"><table>
                   <thead>
                     <tr>
                       <th>Time</th>
@@ -173,11 +173,11 @@ function SchedulePage() {
                   <tbody>
                     {bookings.map((booking) => (
                       <tr key={booking._id} className={booking.status === "cancelled" ? "cancelled-row" : ""}>
-                        <td>
+                        <td className="nowrap">
                           {formatTime(booking.start)}–{formatTime(booking.end)}
                         </td>
                         <td>{booking.customerName}</td>
-                        <td>{booking.phone}</td>
+                        <td className="nowrap">{booking.phone}</td>
                         <td>{booking.players}</td>
                         <td>₹{booking.price}</td>
                         <td>
@@ -197,7 +197,7 @@ function SchedulePage() {
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </table></div>
               </div>
             ))}
         </div>
