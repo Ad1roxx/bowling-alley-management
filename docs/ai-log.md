@@ -59,7 +59,7 @@ Each entry is written from what actually happened.
 - **What I independently verified or changed:**
   - The first revised plan was filed under the old work item, whose title still described scoring and games. I noticed the panel showed the old plan, and it was resubmitted as a new work item.
   - I chose "tests only" for pricing at that point, so I could write `pricing.js` myself.
-  - _(Aditya: add what you checked in the browser.)_
+  - Later (20 Dec) I ran the app myself and went through the pages. On the Schedule page, the plain date box gave no hint of which days had bookings, so I asked for a marker on booked days and a bowling-style look. That became the month calendar with booking dots and the retro theme.
 - **Outcome:** Commits "feat(bookings): phone, price, duration and opening-hours rules, cancel endpoint", and "feat(client): api wrapper, routing and layout" through "feat(client): schedule page with cancel". The client lint is clean and the build succeeds.
 
 ### 2026-12-19 — Phase 6: API tests against Atlas, and a test run that "hung"
@@ -81,7 +81,7 @@ Each entry is written from what actually happened.
   2. The booking overlap 409 had `details` without the `field` and `message` that every other error uses, so the form couldn't show it next to the Start time input.
 
   It fixed both and added a test for each.
-- **What I independently verified or changed:** _(Aditya: add what you checked yourself.)_
+- **What I independently verified or changed:** I approved this review as part of the Phase 6 plan. Each fix has its own regression test ("rejects a body over the size limit with 413, not 500", and the overlap test that checks for `field: "start"` and the message), and both run on every `npm test`.
 - **Outcome:** 39 tests passed (commit "fix(api): consistent error details and 4xx body-parser errors").
 
 ### 2026-12-19 — Pricing: tests first, then `calculatePrice`
@@ -91,7 +91,7 @@ Each entry is written from what actually happened.
   - Code0 first wrote 19 Jest tests as the specification. They cover the edge cases: starting exactly at 17:00 is peak, ending exactly at 17:00 is not, and both Saturday and Sunday are peak. They also cover invalid input that must throw.
   - At first I planned to write `pricing.js` myself. Later I asked Code0 to write it. It loops over the booking in 30-minute steps and charges each slot at the rate in force when that slot starts.
   - It then wired `calculatePrice` into `createBooking`, added the pricing tests back into `npm test`, added an API test (16:00–18:00 on a weekday costs 400 + 600), and showed prices in the UI.
-- **What I independently verified or changed:** _(Aditya: add what you checked, e.g. working out a price by hand.)_
+- **What I independently verified or changed:** I set the order of the work: first get all 19 tests passing with `npm run test:pricing`. Only then take pricing out of the ignore list in `npm test`, and replace `price: 0` in `createBooking` with `calculatePrice(startDate, endDate)`. That way the tests had to pass before the code could affect real bookings.
 - **Outcome:** All 19 pricing tests passed on the first run, and `npm test` now runs 59 tests (commits "feat(pricing): …", "feat(bookings): store calculated price …" and "feat(client): show booking prices").
 
 ### 2026-12-19 — README and screenshots
@@ -101,5 +101,8 @@ Each entry is written from what actually happened.
   - I told Code0 to build the AI sections only from this log, and to tell me if it had fewer than 3 entries rather than invent any. It had 2, so it left visible TODOs and reported that.
   - **App screenshots:** Code0 didn't use my running app or my real database. It started a second copy of the app on other ports, pointed at the test database, added fictional demo bookings, and drove headless Edge to capture the pages.
   - **Test screenshot:** it is laid out from Jest's real JSON results, because Jest only prints per-test lines in an interactive terminal.
-- **What I independently verified or changed:** _(Aditya: add what you checked.)_
+- **What I independently verified or changed:**
+  - The brief wasn't in the repo, so I pasted its 9 README sections myself, and the README follows them in order.
+  - I checked the repository on GitHub and saw that none of the commits were there yet. They had only been made locally, so I had them pushed.
+  - On GitHub I then spotted commits that changed zero files. I had them removed from the history, so every commit in the repo contains real work.
 - **Outcome:** `README.md` and `docs/screenshots/*.png`.
