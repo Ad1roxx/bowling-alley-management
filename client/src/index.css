@@ -11,6 +11,8 @@
   --success-bg: #f0fdf4;
   --warning: #b45309;
   --warning-bg: #fffbeb;
+  --accent: #d62828;
+  --surface-strong: #eef2ff;
 }
 
 * {
@@ -251,4 +253,144 @@ th {
 
 .cancelled-row td:last-child {
   text-decoration: none;
+}
+
+/* Schedule: calendar on the left, the selected day on the right */
+.schedule-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .schedule-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.schedule-day .toolbar {
+  align-items: center;
+  justify-content: space-between;
+}
+
+.day-title {
+  margin: 0;
+}
+
+/* Month calendar */
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.calendar-title {
+  font-weight: 700;
+}
+
+.calendar-nav {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.2rem;
+  text-align: center;
+}
+
+.calendar-weekday {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 0.25rem 0;
+}
+
+.calendar-day {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid transparent;
+  border-radius: 8px;
+}
+
+.calendar-day:hover {
+  background: var(--surface-strong);
+}
+
+.calendar-day.outside {
+  color: var(--muted);
+  opacity: 0.5;
+}
+
+.calendar-day.today {
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+.calendar-day.selected,
+.calendar-day.selected:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.calendar-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.calendar-day .calendar-dot {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  transform: translateX(-50%);
+}
+
+.calendar-day.selected .calendar-dot {
+  background: #fff;
+}
+
+.calendar-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.calendar-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+button.small {
+  padding: 0.25rem 0.7rem;
+  font-size: 0.85rem;
+}
+
+.button-link {
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+  background: var(--primary);
+  color: #fff;
+  text-decoration: none;
+}
+
+.button-link:hover {
+  background: var(--primary-dark);
 }

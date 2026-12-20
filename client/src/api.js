@@ -54,7 +54,7 @@ export const lanesApi = {
 };
 
 export const bookingsApi = {
-  list: ({ date, lane } = {}) => request(withQuery("/bookings", { date, lane })),
+  list: ({ date, month, lane } = {}) => request(withQuery("/bookings", { date, month, lane })),
   get: (id) => request(`/bookings/${id}`),
   create: (booking) => request("/bookings", { method: "POST", body: booking }),
   cancel: (id) => request(`/bookings/${id}/cancel`, { method: "PATCH" }),
