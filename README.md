@@ -31,8 +31,13 @@ Built as a take-home assessment for the Software Developer Intern role at Frigga
   (`server/src/services/pricing.js`) with its own unit tests.
 
 **Schedule**
-- Pick a date and see that day's bookings grouped by lane, with prices and a cancel button on each
-  confirmed booking.
+- A month calendar marks every day that has confirmed bookings with a dot. Click a day to see its
+  bookings grouped by lane, with prices and a cancel button on each confirmed booking. Cancelling a
+  day's last booking removes its dot.
+
+**Look and feel**
+- A retro bowling-alley theme: navy header with a bowling-pin logo, a wood-lane stripe, cherry-red
+  and cream colours, and chunky rounded buttons. Plain CSS, no UI library.
 
 **Errors and validation**
 - Every request body, query and id is validated before it reaches the business logic.
@@ -158,14 +163,14 @@ npm run lint
 
 **Tests** (from `server/`; needs the `MONGO_URI_TEST` database to be reachable):
 ```powershell
-npm test               # all tests: Supertest API tests + pricing unit tests (59)
+npm test               # all tests: Supertest API tests + pricing unit tests (61)
 npm run test:pricing   # only the pricing unit tests (no database needed)
 npm run check          # quick check that the server code loads
 ```
 
 ## 7. Screenshots
 
-The screenshots use fictional demo data, all on Friday 8 January 2027.
+The screenshots use fictional demo data in January 2027.
 
 **Lanes:** add a lane, and switch a lane between available and maintenance (lane 3 is under maintenance).
 
@@ -180,12 +185,13 @@ shown in the error box and also under the Start time field.
 
 ![Booking conflict](docs/screenshots/booking-conflict.png)
 
-**Schedule:** the day's bookings grouped by lane, with prices. A cancelled booking is struck
-through, and its slot is free again.
+**Schedule:** red dots in the calendar mark the days with confirmed bookings (the 20th has only a
+cancelled booking, so no dot). On the right, the selected day's bookings, grouped by lane, with
+prices. A cancelled booking is struck through, and its slot is free again.
 
 ![Schedule](docs/screenshots/schedule.png)
 
-**Tests:** 59 tests across the API (Supertest) and pricing (unit) suites.
+**Tests:** 61 tests across the API (Supertest) and pricing (unit) suites.
 
 ![Test run](docs/screenshots/tests.png)
 
