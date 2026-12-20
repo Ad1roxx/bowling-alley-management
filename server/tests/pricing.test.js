@@ -1,5 +1,5 @@
-// Tests for Aditya's src/services/pricing.js (not written yet).
-// Run with: npm run test:pricing   (npm test skips this file until pricing.js exists)
+// Unit tests for src/services/pricing.js (no database needed).
+// Part of npm test; run them on their own with: npm run test:pricing
 const { calculatePrice, BASE_RATE, PEAK_RATE } = require("../src/services/pricing");
 
 // January 2027: Mon 4, Tue 5, Wed 6, Thu 7, Fri 8, Sat 9, Sun 10. Local time, like the server.

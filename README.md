@@ -76,7 +76,7 @@ Built as a take-home assessment for the Software Developer Intern role at Frigga
 │   │   ├── models/             # Mongoose schemas: Lane, Booking
 │   │   ├── routes/             # thin routers: URL + method → validators → controller
 │   │   ├── controllers/        # read req, call a service, send res
-│   │   ├── services/           # business rules (bookingService.js, lane.service.js)
+│   │   ├── services/           # business rules (bookingService.js, lane.service.js, pricing.js)
 │   │   ├── middleware/         # validators, validate, notFound, errorHandler
 │   │   └── utils/AppError.js   # error class that carries an HTTP status
 │   ├── tests/                  # Jest + Supertest (API) and pricing unit tests
@@ -86,7 +86,7 @@ Built as a take-home assessment for the Software Developer Intern role at Frigga
 │   │   ├── api.js              # fetch wrapper; turns the error shape into ApiError
 │   │   ├── App.jsx             # nav + routes
 │   │   ├── pages/              # LanesPage, NewBookingPage, SchedulePage
-│   │   ├── components/         # ErrorMessage
+│   │   ├── components/         # ErrorMessage, MonthCalendar, PinLogo
 │   │   └── utils/dates.js      # local date/time helpers
 │   └── .env.example
 └── docs/ai-log.md              # AI usage log
