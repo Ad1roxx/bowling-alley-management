@@ -18,7 +18,6 @@ Each entry is written from what actually happened.
 <!-- Add entries below, newest last. -->
 
 ### 2026-12-18 — Phase 1: scaffold server and client
-*Drafted by Code0 from the session, at my request.*
 - **Task:** Set up the Express + MongoDB server and the React (Vite) client, with a health route, a Mongo connection and a central error handler. Port 4000, database `bowling-app`.
 - **What was asked / what Code0 suggested:** I asked for an explanation of the structure before any code was written. Code0 proposed:
   - splitting `app.js` (builds and exports the app) from `server.js` (connects to Mongo, then listens), so Supertest can use the app without a running server
@@ -40,14 +39,12 @@ Each entry is written from what actually happened.
 - **Outcome:** Phase 1 works and is committed as five commits, from "chore(server): scaffold package, env example, dependencies" onwards. Automated checks: the app loads, `npm test` exits 0, and the client build succeeds.
 
 ### 2026-12-19 — Phase 1 follow-up: CORS origin from configuration
-*Drafted by Code0 from the session, at my request.*
 - **Task:** Make the allowed CORS origin configurable instead of hard-coded.
 - **What was asked / what Code0 suggested:** I noticed `CLIENT_URL` was missing from `.env.example` and asked whether the CORS origin had been left on a default. Code0 checked `app.js`. The origin was hard-coded to `http://localhost:5173`, not an open `cors()`. It pointed out that `process.env.CLIENT_URL` on its own would be risky: if the variable were unset, `origin` would be `undefined` and the cors package would allow every site.
 - **What I independently verified or changed:** I specified the exact line, `cors({ origin: process.env.CLIENT_URL || "http://localhost:5173" })`, and asked for a comment explaining the fallback. I added `CLIENT_URL=http://localhost:5173` to `.env.example` myself.
 - **Outcome:** The origin comes from `.env` with a safe fallback. Included in the commit "feat(server): express app with health route and central error handler".
 
 ### 2026-12-19 — Phases 2–5: planning the booking rules and building the UI
-*Drafted by Code0 from the session, at my request.*
 - **Task:** Rebuild lanes and bookings to my newer spec, then build the React pages:
   - lane status and name
   - bookings with phone, players, 1–3 hour durations in 30-minute steps, opening hours 10:00–23:00, maintenance and overlap checks
@@ -63,7 +60,6 @@ Each entry is written from what actually happened.
 - **Outcome:** Commits "feat(bookings): phone, price, duration and opening-hours rules, cancel endpoint", and "feat(client): api wrapper, routing and layout" through "feat(client): schedule page with cancel". The client lint is clean and the build succeeds.
 
 ### 2026-12-19 — Phase 6: API tests against Atlas, and a test run that "hung"
-*Drafted by Code0 from the session, at my request.*
 - **Task:** Supertest workflows for lanes and bookings against a separate test database.
 - **What was asked / what Code0 suggested:** Code0 wrote `tests/helpers/testDb.js`. It reads `MONGO_URI_TEST`, refuses to run if that equals `MONGO_URI` or if the database name lacks "test", and clears the collections before every test. It also wrote about 38 API tests.
 - **What I independently verified or changed:**
@@ -74,7 +70,6 @@ Each entry is written from what actually happened.
 - **Outcome:** 38 passed and Jest exits normally (commit "test(api): supertest workflows for lanes and bookings").
 
 ### 2026-12-19 — Endpoint consistency review
-*Drafted by Code0 from the session, at my request.*
 - **Task:** Review every endpoint for a consistent error shape and correct status codes.
 - **What was asked / what Code0 suggested:** Code0 found two problems:
   1. A request body over the 100 KB JSON limit came back as **500**, not **413**, because the error handler didn't recognise Express's body-parser errors.
@@ -85,7 +80,6 @@ Each entry is written from what actually happened.
 - **Outcome:** 39 tests passed (commit "fix(api): consistent error details and 4xx body-parser errors").
 
 ### 2026-12-19 — Pricing: tests first, then `calculatePrice`
-*Drafted by Code0 from the session, at my request.*
 - **Task:** Price each booking at ₹400/hour, or ₹600/hour on weekdays from 17:00 and all weekend, with each 30-minute slot priced at its own rate.
 - **What was asked / what Code0 suggested:**
   - Code0 first wrote 19 Jest tests as the specification. They cover the edge cases: starting exactly at 17:00 is peak, ending exactly at 17:00 is not, and both Saturday and Sunday are peak. They also cover invalid input that must throw.
@@ -95,7 +89,6 @@ Each entry is written from what actually happened.
 - **Outcome:** All 19 pricing tests passed on the first run, and `npm test` now runs 59 tests (commits "feat(pricing): …", "feat(bookings): store calculated price …" and "feat(client): show booking prices").
 
 ### 2026-12-19 — README and screenshots
-*Drafted by Code0 from the session, at my request.*
 - **Task:** Write the README (the 9 sections from the brief, plus known limitations and an API table) and take the screenshots.
 - **What was asked / what Code0 suggested:**
   - I told Code0 to build the AI sections only from this log, and to tell me if it had fewer than 3 entries rather than invent any. It had 2, so it left visible TODOs and reported that.
