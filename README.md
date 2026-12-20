@@ -284,7 +284,7 @@ Base URL: `http://localhost:4000/api`. Errors are always `{ "error": { "message"
 | POST | `/lanes` | `{ number, name?, status? }` | 201 lane | 400, 409 duplicate number |
 | PATCH | `/lanes/:id` | `{ name?, status? }` (at least one) | 200 lane | 400, 404 |
 | DELETE | `/lanes/:id` | — | 204 | 400, 404, 409 has confirmed bookings |
-| GET | `/bookings` | `?date=YYYY-MM-DD&lane=<id>` (both optional) | 200 bookings sorted by start, lane populated | 400 |
+| GET | `/bookings` | `?date=YYYY-MM-DD` **or** `?month=YYYY-MM`, plus `&lane=<id>` (all optional) | 200 bookings sorted by start, lane populated | 400 (also when both `date` and `month` are given) |
 | GET | `/bookings/:id` | — | 200 booking | 400, 404 |
 | POST | `/bookings` | `{ lane, customerName, phone, players, start, end }` (`start`/`end` ISO 8601) | 201 booking | 400 invalid input, duration or hours; 404 lane; 409 maintenance or overlap |
 | PATCH | `/bookings/:id/cancel` | — | 200 cancelled booking | 400, 404, 409 already cancelled |

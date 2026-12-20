@@ -89,7 +89,7 @@ async function createBooking({ lane: laneId, customerName, phone, players, start
   });
 }
 
-async function listBookings({ date, lane } = {}) {
+async function listBookings({ date, month, lane } = {}) {
   const filter = {};
   if (lane) {
     filter.lane = lane;
@@ -97,6 +97,9 @@ async function listBookings({ date, lane } = {}) {
   if (date) {
     const [year, month, day] = date.split("-").map(Number);
     filter.start = { $gte: new Date(year, month - 1, day), $lt: new Date(year, month - 1, day + 1) };
+  } else if (month) {
+    const [year, monthNumber] = month.split("-").map(Number);
+    filter.start = { $gte: new Date(year, monthNumber - 1, 1), $lt: new Date(year, monthNumber, 1) };
   }
   return Booking.find(filter).sort({ start: 1 }).populate("lane", "number name");
 }

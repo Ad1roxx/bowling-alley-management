@@ -213,6 +213,27 @@ describe("schedule and lookup", () => {
     expect(res.body[0].lane._id).toBe(laneTwo._id);
   });
 
+  test("lists a whole month's bookings in time order", async () => {
+    const lane = await createLane();
+    await book(bookingBody(lane, { start: at(6, 12), end: at(6, 13) }));
+    await book(bookingBody(lane, { start: at(5, 20), end: at(5, 21) }));
+    await book(bookingBody(lane, { start: new Date(2027, 1, 1, 12).toISOString(), end: new Date(2027, 1, 1, 13).toISOString() }));
+    await book(bookingBody(lane, { start: new Date(2026, 11, 31, 12).toISOString(), end: new Date(2026, 11, 31, 13).toISOString() }));
+
+    const res = await request(app).get("/api/bookings?month=2027-01");
+
+    expect(res.status).toBe(200);
+    expect(res.body.map((b) => b.start)).toEqual([at(5, 20), at(6, 12)]);
+  });
+
+  test("rejects a malformed month, or date and month together, with 400", async () => {
+    expectErrorShape(await request(app).get("/api/bookings?month=2027-13"), 400);
+    expectErrorShape(await request(app).get("/api/bookings?month=2027-1"), 400);
+    const both = await request(app).get("/api/bookings?date=2027-01-05&month=2027-01");
+    expectErrorShape(both, 400);
+    expect(both.body.error.details[0].field).toBe("month");
+  });
+
   test("rejects a badly formatted date with 400", async () => {
     expectErrorShape(await request(app).get("/api/bookings?date=05-01-2027"), 400);
     expectErrorShape(await request(app).get("/api/bookings?date=2027-02-30"), 400);

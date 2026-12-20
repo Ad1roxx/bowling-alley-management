@@ -44,6 +44,13 @@ const listBookingsRules = [
     .bail()
     .isISO8601({ strict: true })
     .withMessage("date must be a real calendar date"),
+  query("month")
+    .optional()
+    .matches(/^\d{4}-(0[1-9]|1[0-2])$/)
+    .withMessage("month must look like YYYY-MM")
+    .bail()
+    .custom((value, { req }) => req.query.date === undefined)
+    .withMessage("use either date or month, not both"),
   query("lane").optional().isMongoId().withMessage("lane must be a valid lane id"),
 ];
 

@@ -14,8 +14,8 @@ async function createBooking(req, res) {
 }
 
 async function listBookings(req, res) {
-  const { date, lane } = req.query;
-  res.json(await bookingService.listBookings({ date, lane }));
+  const { date, month, lane } = req.query;
+  res.json(await bookingService.listBookings({ date, month, lane }));
 }
 
 async function getBooking(req, res) {
